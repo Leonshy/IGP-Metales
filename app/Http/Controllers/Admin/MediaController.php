@@ -1,0 +1,100 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Media;
+use App\Services\MediaService;
+use Illuminate\Http\Request;
+
+class MediaController extends Controller
+{
+    public function __construct(private MediaService $mediaService) {}
+
+    public function index()
+    {
+        $type = request('tipo', 'all');
+        $folder = request('carpeta', '');
+        $search = request('buscar', '');
+
+        $query = Media::with('user')->latest();
+
+        if ($type !== 'all') {
+            $query->where('type', $type);
+        }
+        if ($folder) {
+            $query->where('folder', $folder);
+        }
+        if ($search) {
+            $query->where(function($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhere('file_name', 'like', "%{$search}%");
+            });
+        }
+
+        $media = $query->paginate(24);
+        $folders = Media::select('folder')->distinct()->pluck('folder')->filter()->values();
+
+        return view('admin.media.index', compact('media', 'type', 'folder', 'search', 'folders'));
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'file' => 'required|file|max:131072', // 128MB
+            'folder' => 'nullable|string|max:100',
+        ]);
+
+        $media = $this->mediaService->upload($request->file('file'), $request->folder ?? 'general');
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'media' => [
+                    'id' => $media->id,
+                    'name' => $media->name,
+                    'url' => $media->url,
+                    'type' => $media->type,
+                    'size' => $media->human_size,
+                ],
+            ]);
+        }
+
+        return back()->with('success', 'Archivo subido correctamente.');
+    }
+
+    public function update(Request $request, Media $media)
+    {
+        $request->validate([
+            'alt' => 'nullable|string|max:255',
+            'title' => 'nullable|string|max:255',
+            'caption' => 'nullable|string|max:500',
+            'folder' => 'nullable|string|max:100',
+        ]);
+
+        $media->update($request->only('alt', 'title', 'caption', 'folder'));
+
+        return back()->with('success', 'Archivo actualizado.');
+    }
+
+    public function destroy(Media $media)
+    {
+        $this->mediaService->delete($media);
+        return back()->with('success', 'Archivo eliminado.');
+    }
+
+    /**
+     * API endpoint for TinyMCE / inline media picker
+     */
+    public function picker(Request $request)
+    {
+        $type = $request->get('type', 'image');
+        $media = Media::where('type', $type)->latest()->take(50)->get();
+        return response()->json($media->map(fn($m) => [
+            'id' => $m->id,
+            'title' => $m->name,
+            'value' => $m->url,
+            'thumb' => $m->url,
+        ]));
+    }
+}
