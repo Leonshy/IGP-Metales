@@ -17,7 +17,7 @@
                         @endif
                     </a>
                     <p class="igp-footer-desc">
-                        {{ $siteSettings->get('site_description', 'Industrias Globales Paraguayas — Líderes en soluciones metálicas industriales de alta calidad para el mercado nacional e internacional.') }}
+                        {{ $siteSettings->get('site_description', 'Para obras excepcionales, productos excepcionales') }}
                     </p>
                     {{-- Redes Sociales --}}
                     <div class="igp-social-links mt-3">

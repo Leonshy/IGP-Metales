@@ -10,7 +10,7 @@
                 <li class="breadcrumb-item active">RSE</li>
             </ol>
         </nav>
-        <h1 class="igp-page-title">Responsabilidad Social Empresaria</h1>
+        <h1 class="igp-page-title">Responsabilidad Social Empresarial</h1>
         <p class="igp-page-subtitle">Conocé las acciones que llevamos adelante para contribuir al bienestar de nuestra comunidad, el cuidado del medio ambiente y el desarrollo sostenible de la sociedad paraguaya</p>
     </div>
 </div>

@@ -313,7 +313,7 @@
     <div class="container">
         <div class="igp-section-header text-center mb-5">
             <div class="igp-section-tag">RSE</div>
-            <h2 class="igp-section-title">Responsabilidad Social Empresaria</h2>
+            <h2 class="igp-section-title">Responsabilidad Social Empresarial</h2>
             <p class="igp-section-subtitle">Conocé las acciones que llevamos adelante para contribuir al bienestar de nuestra comunidad, el cuidado del medio ambiente y el desarrollo sostenible de la sociedad paraguaya</p>
         </div>
         <div class="row g-4">
