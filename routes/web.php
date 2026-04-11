@@ -49,7 +49,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     // Auth
     Route::get('/login', [Admin\AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [Admin\AuthController::class, 'login'])->name('login.post');
+    Route::post('/login', [Admin\AuthController::class, 'login'])->name('login.post')->middleware('throttle:5,1');
     Route::post('/logout', [Admin\AuthController::class, 'logout'])->name('logout');
 
     // Panel protegido
