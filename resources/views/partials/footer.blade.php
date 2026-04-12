@@ -108,7 +108,7 @@
                     <p class="mb-0">&copy; {{ date('Y') }} {{ $siteSettings->get('site_name', 'IGP Metales') }}. Todos los derechos reservados.</p>
                 </div>
                 <div class="col-md-6 text-md-end mt-2 mt-md-0">
-                    <p class="mb-0 igp-footer-tagline">Industrias Globales Paraguayas — Hecho en Paraguay</p>
+                    <p class="mb-0 igp-footer-tagline">Desarrollado por <a href="https://www.webparaguay.com" target="_blank"> Webparaguay</a></p>
                 </div>
             </div>
         </div>
